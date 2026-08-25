@@ -1,4 +1,4 @@
-# MEAL-OWL: Motif Enrichment Analyzer on the Web (Lite)
+# METAL-OWL: Motif Enrichment Analyzer on the Web (Lite)
 
 An installation-free, species-agnostic browser application for finding enriched exact k-mer motifs in gene-associated regions. It runs entirely on the user's browser and is suitable for static hosting, including Sakura Rental Server.
 
