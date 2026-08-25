@@ -1,0 +1,16 @@
+gene_id,log2FoldChange,TPM
+GeneA,3.25,52.1
+GeneB,2.10,37.4
+GeneC,1.45,24.8
+GeneD,-0.62,8.4
+GeneE,0.18,12.2
+GeneF,-1.10,4.8
+GeneG,0.74,19.3
+GeneH,-0.31,10.6
+GeneI,0.42,15.1
+GeneJ,-0.84,6.7
+GeneK,0.08,11.9
+GeneL,0.56,20.4
+GeneM,-0.27,9.5
+GeneN,0.33,14.2
+UnknownGene,2.50,30.0
