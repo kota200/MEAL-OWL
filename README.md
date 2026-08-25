@@ -1,6 +1,6 @@
-# Local Genome Motif Scanner
+# MEAL-OWL: Motif Enrichment Analyzer on the Web (Lite)
 
-An installation-free, species-agnostic browser application for finding enriched exact k-mer motifs in gene-associated regions. It runs entirely on the user's device and is suitable for static hosting, including Sakura Rental Server.
+An installation-free, species-agnostic browser application for finding enriched exact k-mer motifs in gene-associated regions. It runs entirely on the user's browser and is suitable for static hosting, including Sakura Rental Server.
 
 ## Privacy
 
@@ -9,14 +9,6 @@ An installation-free, species-agnostic browser application for finding enriched 
 ## Client-side architecture
 
 The main page remains responsive while a Web Worker parses annotation records, builds a small FAI-like FASTA index, extracts requested regions with `File.slice()`, counts k-mers, and runs statistics. The FASTA index stores only sequence ID, byte offset, sequence length, bases per line, and bytes per line. gzip inputs are streamed through the browser's native decompressor into temporary OPFS browser storage before indexing; they are not fully expanded in RAM. It deliberately does not build a whole-genome k-mer coordinate index or retain a genome-sized sequence string in RAM.
-
-## Supported files
-
-- Reference FASTA: `.fa`, `.fasta`, `.fna`, plus `.fa.gz`, `.fasta.gz`, and `.fna.gz`
-- Annotation: GFF3/GTF, including `.gff.gz`, `.gff3.gz`, and `.gtf.gz`
-- Target/background lists: pasted text or plain text file, separated by newline, tab, comma, or whitespace
-
-FASTA and annotation sequence IDs must match exactly. A warning lists unmatched annotation IDs instead of silently rewriting them.
 
 ## Region definitions
 
@@ -67,6 +59,7 @@ Run `node scripts/create-test-data.mjs` once to create `test-data/synthetic.fa`.
 
 ## Known limitations
 
-- gzip requires a current browser with `DecompressionStream` and OPFS support; otherwise the UI asks for an uncompressed input.
-- The representative-transcript policy is currently gene-level outer coordinates / longest observed transcript length; transcript-specific promoter selection is not exposed.
 - Motif-position histograms, OPFS/IndexedDB caches, and similar-motif/PWM analysis are reserved for future work.
+- Workflow guidance is currently limited. The application does not yet explain which settings suit common biological questions, how its gene-set k-mer enrichment scan relates to tools such as HOMER, or how to interpret the resulting statistics. Step 7 identifies enriched exact k-mers using presence/absence per gene, Fisher's exact test, and FDR correction; it is not a general PWM-based de novo motif-discovery workflow.
+- Step 9 quantifies the association between a user-specified exact motif or regular-expression pattern and a supplied gene-level expression value. It does not currently discover motifs de novo or screen all candidate motifs automatically for expression associations.
+- The default workflow requires users to upload a reference genome and annotation and build local indexes before analysis. A faster, more direct mode based on pre-extracted target and background FASTA sequences, as well as reusable local indexes, is not yet available.
