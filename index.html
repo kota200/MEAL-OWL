@@ -8,15 +8,19 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-  <header>
-    <div>
-      <h1>METAL-OWL</h1>
-      <p class="subtitle">Motif Enrichment Analyzer on the Web (Lite)</p>
+  <header class="site-header">
+    <span class="site-dna-mark" aria-hidden="true">🧬</span>
+    <div class="site-brand-lockup">
+      <div class="site-brand">
+        <h1>METAL-OWL</h1>
+        <p>Motif Enrichment Analyzer on the Web (Lite)</p>
+      </div>
+      <img class="site-owl-mark" src="METAL-OWL.png" alt="METAL-OWL logo" />
     </div>
-    <aside class="privacy">
-      <strong>Your data never leaves your computer.</strong><br />
-      All analyses are performed locally in your browser. Your files are never uploaded to our server.
-    </aside>
+    <nav aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="Help.html">Help</a>
+    </nav>
   </header>
     <main>
       <section class="step"><h2><span>1</span> Upload reference genome</h2><label class="file">Reference FASTA (.fa, .fasta, .fna, optionally .gz)<input id="fasta-file" type="file" accept=".fa,.fasta,.fna,.gz" /></label><p id="fasta-status" class="status">Select a reference genome. gzip files are decompressed locally to temporary browser storage, not memory or a server.</p></section>

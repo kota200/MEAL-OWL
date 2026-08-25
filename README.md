@@ -1,5 +1,9 @@
 # METAL-OWL: Motif Enrichment Analyzer on the Web (Lite)
 
+<p align="center">
+  <img src="./METAL-OWL.png" alt="METAL-OWL logo" width="180">
+</p>
+
 An installation-free, species-agnostic browser application for finding enriched exact k-mer motifs in gene-associated regions. It runs entirely on the user's browser and is suitable for static hosting, including Sakura Rental Server.
 
 ## Privacy
